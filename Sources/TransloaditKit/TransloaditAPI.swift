@@ -65,7 +65,7 @@ final class TransloaditAPI: NSObject {
     func createAssembly(
       templateId: String,
       expectedNumberOfFiles: Int,
-      customFields: [String: String],
+      customFields: [String: Any],
       completion: @escaping (Result<Assembly, TransloaditAPIError>) -> Void
     ) {
         let params: [String: Any] = [
@@ -84,7 +84,7 @@ final class TransloaditAPI: NSObject {
     func createAssembly(
       steps: [Step],
       expectedNumberOfFiles: Int,
-      customFields: [String: String],
+      customFields: [String: Any],
       completion: @escaping (Result<Assembly, TransloaditAPIError>) -> Void
     ) {
         let params = [
@@ -102,7 +102,7 @@ final class TransloaditAPI: NSObject {
     private func createAssembly(
         params: [String: Any],
         expectedNumberOfFiles: Int,
-        customFields: [String: String],
+        customFields: [String: Any],
         completion: @escaping (Result<Assembly, TransloaditAPIError>) -> Void
     ) {
         makeAssemblyRequest(
@@ -146,7 +146,7 @@ final class TransloaditAPI: NSObject {
     private func makeAssemblyRequest(
         params: [String: Any],
         expectedNumberOfFiles: Int,
-        customFields: [String: String],
+        customFields: [String: Any],
         assemblyRequestCreated: @escaping (Result<(request: URLRequest, httpBody: URL), Error>) -> Void
     ) {
         let boundary = UUID.init().uuidString

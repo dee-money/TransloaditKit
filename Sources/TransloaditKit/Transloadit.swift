@@ -205,7 +205,7 @@ public final class Transloadit {
     public func createAssembly(
       steps: [Step],
       expectedNumberOfFiles: Int = 1,
-      customFields: [String: String] = [:],
+      customFields: [String: Any] = [:],
       completion: @escaping (Result<Assembly, TransloaditError>) -> Void
     ) {
         api.createAssembly(
@@ -232,7 +232,7 @@ public final class Transloadit {
     public func createAssembly(
       templateId: String,
       expectedNumberOfFiles: Int = 1,
-      customFields: [String: String] = [:],
+      customFields: [String: Any] = [:],
       completion: @escaping (Result<Assembly, TransloaditError>) -> Void
     ) {
         api.createAssembly(
@@ -249,7 +249,7 @@ public final class Transloadit {
     public func createAssembly(
       templateId: String,
       andUpload files: [URL],
-      customFields: [String: String] = [:],
+      customFields: [String: Any] = [:],
       completion: @escaping (Result<Assembly, TransloaditError>) -> Void
     )  -> TransloaditPoller {
         func makeMetadata(assembly: Assembly) -> [String: String] {
@@ -322,7 +322,7 @@ public final class Transloadit {
     public func createAssembly(
       steps: [Step],
       andUpload files: [URL],
-      customFields: [String: String] = [:],
+      customFields: [String: Any] = [:],
       completion: @escaping (Result<Assembly, TransloaditError>) -> Void
     )  -> TransloaditPoller {
         func makeMetadata(assembly: Assembly) -> [String: String] {
@@ -374,7 +374,7 @@ public final class Transloadit {
     public func createAssembly(
       steps: [Step],
       expectedNumberOfFiles: Int = 1,
-      customFields: [String: String] = [:]
+      customFields: [String: Any] = [:]
     ) async throws -> Assembly {
         return try await withCheckedThrowingContinuation { continuation in
             createAssembly(
@@ -396,7 +396,7 @@ public final class Transloadit {
     public func createAssembly(
       steps: [Step],
       andUpload files: [URL],
-      customFields: [String: String] = [:]
+      customFields: [String: Any] = [:]
     ) async throws -> (Assembly, TransloaditPoller) {
         
         return try await withCheckedThrowingContinuation({ continuation in
