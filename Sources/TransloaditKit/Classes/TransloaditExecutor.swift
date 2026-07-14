@@ -170,8 +170,9 @@ class TransloaditExecutor: TUSDelegate {
 
                 guard let data = data, error == nil else { return }
                 do {
-                    resonseData = try JSONSerialization.jsonObject(with: data, options: .allowFragments) as! [String: Any]
-                    if (resonseData["ok"] as! String == "ASSEMBLY_COMPLETED") {
+                    guard let json = try JSONSerialization.jsonObject(with: data, options: .allowFragments) as? [String: Any] else { return }
+                    resonseData = json
+                    if (resonseData["ok"] as? String == "ASSEMBLY_COMPLETED") {
                         transloaditResponse.processing = false
                         transloaditResponse.success = true
                         timer.invalidate()
