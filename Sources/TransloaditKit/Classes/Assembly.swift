@@ -18,6 +18,7 @@ public class Assembly: APIObject {
     
     internal var steps: NSMutableDictionary = [:]
     internal var custom: NSMutableDictionary = [:]
+    internal var presigned: (params: String, signature: String)?
 
     
     public override init() {
@@ -41,6 +42,12 @@ public class Assembly: APIObject {
     
     public func addCustomParam(key: String, string: String) {
         custom[key] = string
+    }
+    
+    /// Sends `params` and `signature` exactly as given, for when a server holds the auth secret.
+    /// The configured key, steps and custom params are then ignored: adding any of them would break the signature.
+    public func setPresigned(params: String, signature: String) {
+        presigned = (params, signature)
     }
     
     @available(*, deprecated, renamed: "create")

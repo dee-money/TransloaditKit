@@ -23,6 +23,10 @@ class TransloaditExecutor: TUSDelegate {
     }
     
     private func generateBody(forAPIObject object: APIObject, includeSecret: Bool) -> Dictionary<String,String> {
+        if let presigned = (object as? Assembly)?.presigned {
+            return ["params": presigned.params, "signature": presigned.signature, "tus_num_expected_upload_files": "1"]
+        }
+        
         var steps: NSMutableDictionary = [:]
         if (object.isKind(of: Assembly.self)) {
             steps = (object as! Assembly).steps
